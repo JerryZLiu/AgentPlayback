@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T10:59:59.539Z",
+  "generated_at": "2026-12-01T02:26:56.296Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "18e272e7fb74ca04a3eb640bff0d9afd7f649e791523fa896161ccaf6a752157"
+    "sha256": "01994d14282d72491b80bf2579b1995a247851a7055b0ad69b67482706f0fe78"
   },
   "prices": {
     "chat-latest": {
@@ -782,12 +782,11 @@
       "supports_xhigh_reasoning_effort": true,
       "supports_max_reasoning_effort": true,
       "provider_specific_entry": {
-        "us": 1.1,
-        "fast": 2
+        "us": 1.1
       },
       "supports_output_config": true,
-      "supports_speed": true,
-      "supports_fast_mode": true,
+      "supports_speed": false,
+      "supports_fast_mode": false,
       "prompt_cache_min_tokens": 1024,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
@@ -5941,6 +5940,7 @@
       ],
       "supports_computer_use": true,
       "supports_function_calling": true,
+      "supports_low_reasoning_effort": true,
       "supports_max_reasoning_effort": true,
       "supports_minimal_reasoning_effort": false,
       "supports_native_streaming": true,
