@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T21:24:36.488Z",
+  "generated_at": "2026-12-02T17:32:15.683Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "6237d157186c3eff30525d9fc9fe2decec9bbcd7aa8818d0458aac5e2623dfa7"
+    "sha256": "7aecd29bcca4d69146c135349dc3caadd0a1ae003a8732225e44a26a21fc61fa"
   },
   "prices": {
     "chat-latest": {
@@ -303,6 +303,7 @@
       "supports_pdf_input": true,
       "supports_prompt_caching": true,
       "supports_reasoning": true,
+      "default_reasoning_effort": "medium",
       "supports_response_schema": true,
       "supports_sampling_params": false,
       "supports_tool_choice": true,
@@ -871,6 +872,7 @@
       "supports_pdf_input": true,
       "supports_prompt_caching": true,
       "supports_reasoning": true,
+      "default_reasoning_effort": "medium",
       "supports_response_schema": true,
       "supports_native_structured_output": true,
       "supports_sampling_params": false,
@@ -6455,6 +6457,8 @@
       "cache_read_input_audio_token_cost": 4e-7,
       "cache_read_input_image_token_cost": 5e-7,
       "cache_read_input_token_cost": 4e-7,
+      "deprecation_date": "2027-06-01",
+      "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
       "input_cost_per_audio_token": 0.000032,
       "input_cost_per_image_token": 0.000005,
       "input_cost_per_token": 0.000004,
@@ -6468,6 +6472,7 @@
       "output_cost_per_audio_token": 0.000064,
       "output_cost_per_token": 0.000024,
       "source": "https://developers.openai.com/api/docs/pricing",
+      "successor_model": "gpt-realtime-2.1",
       "supported_endpoints": [
         "/v1/realtime"
       ],
