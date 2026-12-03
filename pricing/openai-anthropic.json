@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T17:32:15.683Z",
+  "generated_at": "2026-12-03T19:37:00.975Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "7aecd29bcca4d69146c135349dc3caadd0a1ae003a8732225e44a26a21fc61fa"
+    "sha256": "d6388dcf0d6be13ec1e5d51e9bc4a7ba77c29c1a91358552b69121503e4abe92"
   },
   "prices": {
     "chat-latest": {
@@ -819,6 +819,7 @@
       "supports_assistant_prefill": false,
       "supports_computer_use": true,
       "supports_function_calling": true,
+      "supports_per_turn_effort": true,
       "supports_pdf_input": true,
       "supports_prompt_caching": true,
       "supports_thinking_cache_preservation": true,
@@ -1051,6 +1052,7 @@
       "source": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     "claude-sonnet-5-5": {
+      "supports_between_tools_thinking": true,
       "supports_low_reasoning_effort": true,
       "supports_anthropic_compaction": true,
       "cache_creation_input_token_cost": 0.0000025,
@@ -1532,7 +1534,7 @@
       "supports_tool_choice": true
     },
     "gpt-3.5-turbo-16k": {
-      "successor_model": "gpt-6.1-terra",
+      "successor_model": "gpt-5.6-terra",
       "deprecation_date": "2026-10-23",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
       "input_cost_per_token": 0.000003,
@@ -1542,6 +1544,7 @@
       "mode": "chat",
       "output_cost_per_token": 0.000004,
       "fedramp_uplift_multiplier": 1.1,
+      "source": "https://developers.openai.com/api/docs/deprecations",
       "supports_prompt_caching": true,
       "supports_system_messages": true,
       "supports_tool_choice": true
@@ -2539,7 +2542,7 @@
       "cache_read_input_token_cost": 1.25e-7,
       "deprecation_date": "2026-07-23",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-5.2-chat-latest",
+      "successor_model": "gpt-5.6-sol",
       "input_cost_per_token": 0.00000125,
       "litellm_provider": "openai",
       "max_input_tokens": 128000,
@@ -2547,6 +2550,7 @@
       "mode": "chat",
       "output_cost_per_token": 0.00001,
       "fedramp_uplift_multiplier": 1.1,
+      "source": "https://developers.openai.com/api/docs/deprecations",
       "supported_endpoints": [
         "/v1/chat/completions",
         "/v1/batch",
@@ -4476,8 +4480,10 @@
       "cache_creation_input_token_cost": 0.00000625,
       "cache_creation_input_token_cost_above_12hr": 0.0000125,
       "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000025,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.0000125,
       "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.0000125,
       "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00005,
+      "cache_creation_input_token_cost_above_12hr_batches": 0.00000625,
       "cache_creation_input_token_cost_above_12hr_flex": 0.00000625,
       "cache_creation_input_token_cost_above_12hr_priority": 0.000025,
       "cache_creation_input_token_cost_above_272k_tokens": 0.0000125,
@@ -5109,6 +5115,8 @@
     "gpt-6-cyber": {
       "cache_creation_input_token_cost": 0.000025,
       "cache_creation_input_token_cost_above_12hr": 0.00005,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.0001,
+      "cache_creation_input_token_cost_above_272k_tokens": 0.00005,
       "cache_read_input_token_cost": 0.000002,
       "cache_read_input_token_cost_above_272k_tokens": 0.000004,
       "input_cost_per_token": 0.00002,
