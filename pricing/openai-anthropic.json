@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T19:37:00.975Z",
+  "generated_at": "2026-12-05T20:38:53.973Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "d6388dcf0d6be13ec1e5d51e9bc4a7ba77c29c1a91358552b69121503e4abe92"
+    "sha256": "213dd5bc44f1c355004351c0d26f6401db2b19f2f0a55a0a7236bd50f2ef1ba1"
   },
   "prices": {
     "chat-latest": {
@@ -6536,7 +6536,8 @@
       "supports_prompt_caching": true,
       "supports_reasoning": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "supports_vision": true
     },
     "gpt-realtime-2.1-mini": {
       "cache_creation_input_audio_token_cost": 3e-7,
@@ -6574,7 +6575,8 @@
       "supports_prompt_caching": true,
       "supports_reasoning": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "supports_vision": true
     },
     "gpt-realtime-2025-08-28": {
       "cache_creation_input_audio_token_cost": 4e-7,
