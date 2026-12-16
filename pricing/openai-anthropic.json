@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T07:00:20.897Z",
+  "generated_at": "2026-12-16T18:03:29.093Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "2551c3da2a994582ff0b81acd65f9eaeed47e7c0f239a1e134a08af25d2c3633"
+    "sha256": "d61b6f9704f7dcc42bdaeb83566c52898ef7d78edf1889aed4463ca3356e33d9"
   },
   "prices": {
     "chat-latest": {
@@ -2154,6 +2154,9 @@
       "supports_tool_choice": true
     },
     "gpt-4o-mini-search-preview": {
+      "deprecation_date": "2026-07-23",
+      "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+      "successor_model": "gpt-5.6-terra",
       "cache_read_input_token_cost": 7.5e-8,
       "input_cost_per_token": 1.5e-7,
       "input_cost_per_token_batches": 7.5e-8,
@@ -2327,6 +2330,9 @@
       ]
     },
     "gpt-4o-search-preview": {
+      "deprecation_date": "2026-07-23",
+      "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+      "successor_model": "gpt-5.6-terra",
       "cache_read_input_token_cost": 0.00000125,
       "input_cost_per_token": 0.0000025,
       "input_cost_per_token_batches": 0.00000125,
