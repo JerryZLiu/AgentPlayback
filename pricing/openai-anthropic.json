@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T18:03:29.093Z",
+  "generated_at": "2026-12-17T00:16:31.796Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "d61b6f9704f7dcc42bdaeb83566c52898ef7d78edf1889aed4463ca3356e33d9"
+    "sha256": "f834a5ef4dd67e42563b16e58d1b30c5411cb8c20e4bbb06128a1272196a3da4"
   },
   "prices": {
     "chat-latest": {
@@ -5854,6 +5854,22 @@
       ],
       "regional_processing_uplift_multiplier_eu": 1.1,
       "regional_processing_uplift_multiplier_us": 1.1,
+      "scheduled_pricing": [
+        {
+          "effective_at": "2027-03-01T08:00:00Z",
+          "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00024,
+          "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00012,
+          "cache_creation_input_token_cost_above_272k_tokens_ultrafast": 0.00012,
+          "cache_creation_input_token_cost_ultrafast": 0.00006,
+          "cache_read_input_token_cost_above_272k_tokens_ultrafast": 0.0000048,
+          "cache_read_input_token_cost_ultrafast": 0.0000024,
+          "input_cost_per_token_above_272k_tokens_ultrafast": 0.000096,
+          "input_cost_per_token_ultrafast": 0.000048,
+          "output_cost_per_token_above_272k_tokens_ultrafast": 0.00036,
+          "output_cost_per_token_ultrafast": 0.00024,
+          "source": "https://developers.openai.com/api/docs/pricing"
+        }
+      ],
       "search_context_cost_per_query": {
         "search_context_size_high": 0.01,
         "search_context_size_low": 0.01,
@@ -6080,6 +6096,22 @@
       ],
       "regional_processing_uplift_multiplier_eu": 1.1,
       "regional_processing_uplift_multiplier_us": 1.1,
+      "scheduled_pricing": [
+        {
+          "effective_at": "2027-03-01T08:00:00Z",
+          "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00006,
+          "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00003,
+          "cache_creation_input_token_cost_above_272k_tokens_ultrafast": 0.00003,
+          "cache_creation_input_token_cost_ultrafast": 0.000015,
+          "cache_read_input_token_cost_above_272k_tokens_ultrafast": 0.0000012,
+          "cache_read_input_token_cost_ultrafast": 6e-7,
+          "input_cost_per_token_above_272k_tokens_ultrafast": 0.000024,
+          "input_cost_per_token_ultrafast": 0.000012,
+          "output_cost_per_token_above_272k_tokens_ultrafast": 0.00009,
+          "output_cost_per_token_ultrafast": 0.00006,
+          "source": "https://developers.openai.com/api/docs/pricing"
+        }
+      ],
       "search_context_cost_per_query": {
         "search_context_size_high": 0.01,
         "search_context_size_low": 0.01,
