@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T19:05:43.509Z",
+  "generated_at": "2026-12-19T06:24:48.002Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "46ff675654e906bd049b01ac0a4d7949c99ffea6e67cf6a93c9a453bfa62f4d8"
+    "sha256": "aaafd8593121a21337d30000ae8fbda7c9b260a169ba70f816798d5cc7849a54"
   },
   "prices": {
     "chat-latest": {
@@ -48,7 +48,20 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "chatgpt-image-latest": {
       "cache_read_input_image_token_cost": 0.000002,
@@ -117,7 +130,18 @@
       "supports_output_config": true,
       "prompt_cache_min_tokens": 512,
       "supports_native_structured_output": true,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00002,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
+      }
     },
     "claude-fable-5-1": {
       "supports_low_reasoning_effort": true,
@@ -163,7 +187,19 @@
       "supports_output_config": true,
       "prompt_cache_min_tokens": 512,
       "supports_native_structured_output": true,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00002,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
+      }
     },
     "claude-fable-5-2": {
       "supports_low_reasoning_effort": true,
@@ -212,7 +248,21 @@
       "supports_vision": true,
       "supports_web_search": true,
       "supports_xhigh_reasoning_effort": true,
-      "thinking_always_on": true
+      "thinking_always_on": true,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000016,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_fast_mode": true,
+        "supports_speed": true
+      }
     },
     "claude-haiku-4-5": {
       "cache_creation_input_token_cost": 0.00000125,
@@ -239,7 +289,13 @@
       "supports_tool_choice": true,
       "supports_vision": true,
       "prompt_cache_min_tokens": 4096,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000002,
+        "supports_adaptive_thinking": null,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      }
     },
     "claude-haiku-4-5-20251001": {
       "supports_web_search": true,
@@ -266,7 +322,13 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "prompt_cache_min_tokens": 4096
+      "prompt_cache_min_tokens": 4096,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000002,
+        "supports_adaptive_thinking": null,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      }
     },
     "claude-haiku-5-5": {
       "supports_low_reasoning_effort": true,
@@ -323,7 +385,24 @@
       "output_cost_per_token_above_100k_tokens": 0.0000025,
       "cache_creation_input_token_cost_above_100k_tokens": 6.25e-7,
       "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 0.000001,
-      "cache_read_input_token_cost_above_100k_tokens": 5e-8
+      "cache_read_input_token_cost_above_100k_tokens": 5e-8,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_100k_tokens": 6.25e-7,
+        "cache_creation_input_token_cost_above_1hr": 2e-7,
+        "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 0.000001,
+        "cache_read_input_token_cost_above_100k_tokens": 5e-8,
+        "input_cost_per_token_above_100k_tokens": 5e-7,
+        "output_cost_per_token_above_100k_tokens": 0.0000025,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": false,
+        "thinking_on_by_default": true
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
+      }
     },
     "claude-mythos-5": {
       "supports_anthropic_compaction": true,
@@ -366,6 +445,17 @@
       "supports_native_structured_output": true,
       "provider_specific_entry": {
         "us": 1.1
+      },
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00002,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
       }
     },
     "claude-mythos-5-1": {
@@ -410,7 +500,19 @@
       "supports_output_config": true,
       "prompt_cache_min_tokens": 512,
       "supports_native_structured_output": true,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00002,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
+      }
     },
     "claude-mythos-5-2": {
       "supports_anthropic_compaction": true,
@@ -457,7 +559,21 @@
       "supports_native_structured_output": true,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
       "supports_fast_mode": true,
-      "supports_speed": true
+      "supports_speed": true,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000016,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_fast_mode": true,
+        "supports_speed": true
+      }
     },
     "claude-mythos-preview": {
       "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
@@ -496,6 +612,17 @@
       "supports_native_structured_output": true,
       "provider_specific_entry": {
         "us": 1.1
+      },
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00002,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
       }
     },
     "claude-opus-4-5": {
@@ -533,7 +660,17 @@
       "supports_output_config": true,
       "prompt_cache_min_tokens": 4096,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "successor_model": "claude-opus-5-5"
+      "successor_model": "claude-opus-5-5",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": null,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-5-20251101": {
       "supports_low_reasoning_effort": true,
@@ -572,7 +709,17 @@
       "supports_output_config": true,
       "prompt_cache_min_tokens": 4096,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "successor_model": "claude-opus-5-5"
+      "successor_model": "claude-opus-5-5",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": null,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-6": {
       "supports_low_reasoning_effort": true,
@@ -616,7 +763,20 @@
       "supports_max_reasoning_effort": true,
       "supports_speed": true,
       "prompt_cache_min_tokens": 4096,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_legacy_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_speed": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-6-20260205": {
       "supports_anthropic_compaction": true,
@@ -657,7 +817,20 @@
       "supports_max_reasoning_effort": true,
       "supports_output_config": true,
       "supports_speed": true,
-      "prompt_cache_min_tokens": 4096
+      "prompt_cache_min_tokens": 4096,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_legacy_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_speed": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-7": {
       "supports_low_reasoning_effort": true,
@@ -701,7 +874,18 @@
       },
       "supports_output_config": true,
       "prompt_cache_min_tokens": 2048,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-7-20260416": {
       "supports_anthropic_compaction": true,
@@ -742,7 +926,18 @@
         "us": 1.1
       },
       "supports_output_config": true,
-      "prompt_cache_min_tokens": 2048
+      "prompt_cache_min_tokens": 2048,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-4-8": {
       "supports_low_reasoning_effort": true,
@@ -789,7 +984,20 @@
       "supports_speed": false,
       "supports_fast_mode": false,
       "prompt_cache_min_tokens": 1024,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_fast_mode": false,
+        "supports_speed": false,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-5": {
       "supports_low_reasoning_effort": true,
@@ -839,7 +1047,20 @@
       "supports_speed": true,
       "supports_fast_mode": true,
       "prompt_cache_min_tokens": 512,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.00001,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_on_by_default": true
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_fast_mode": true,
+        "supports_speed": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-opus-5-5": {
       "supports_low_reasoning_effort": true,
@@ -889,7 +1110,21 @@
       "supports_speed": true,
       "supports_fast_mode": true,
       "prompt_cache_min_tokens": 512,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000008,
+        "supports_adaptive_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_fast_mode": true,
+        "supports_speed": true
+      }
     },
     "claude-sonnet-4-5": {
       "cache_creation_input_token_cost": 0.00000375,
@@ -924,7 +1159,13 @@
       "supports_tool_choice": true,
       "supports_vision": true,
       "prompt_cache_min_tokens": 1024,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000006,
+        "supports_adaptive_thinking": null,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      }
     },
     "claude-sonnet-4-5-20250929": {
       "cache_creation_input_token_cost": 0.00000375,
@@ -960,7 +1201,13 @@
       "supports_vision": true,
       "supports_web_search": true,
       "prompt_cache_min_tokens": 1024,
-      "source": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+      "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000006,
+        "supports_adaptive_thinking": null,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      }
     },
     "claude-sonnet-4-6": {
       "supports_low_reasoning_effort": true,
@@ -1003,7 +1250,19 @@
       "provider_specific_entry": {
         "us": 1.1
       },
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000006,
+        "supports_adaptive_thinking": true,
+        "supports_legacy_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-sonnet-5": {
       "supports_low_reasoning_effort": true,
@@ -1049,7 +1308,18 @@
       },
       "supports_output_config": true,
       "prompt_cache_min_tokens": 1024,
-      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000004,
+        "supports_adaptive_thinking": true,
+        "supports_output_config": true,
+        "supports_per_turn_effort": null,
+        "thinking_on_by_default": true
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true,
+        "supports_thinking_cache_preservation": true
+      }
     },
     "claude-sonnet-5-5": {
       "supports_between_tools_thinking": true,
@@ -1096,7 +1366,20 @@
       "thinking_always_on": true,
       "prompt_cache_min_tokens": 512,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "supports_web_search": true
+      "supports_web_search": true,
+      "anthropic_chat_model_config": {
+        "cache_creation_input_token_cost_above_1hr": 0.000004,
+        "supports_adaptive_thinking": true,
+        "supports_between_tools_thinking": true,
+        "supports_forced_tool_use": false,
+        "supports_output_config": true,
+        "supports_per_turn_effort": true,
+        "thinking_always_on": true,
+        "thinking_on_by_default": null
+      },
+      "anthropic_provider_config": {
+        "supports_compaction": true
+      }
     },
     "computer-use-preview": {
       "deprecation_date": "2026-07-23",
@@ -1128,7 +1411,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "source": "https://platform.openai.com/docs/models/computer-use-preview"
+      "source": "https://platform.openai.com/docs/models/computer-use-preview",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "computer-use-preview-2025-03-11": {
       "deprecation_date": "2026-07-23",
@@ -1160,7 +1446,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "source": "https://developers.openai.com/api/docs/models/computer-use-preview"
+      "source": "https://developers.openai.com/api/docs/models/computer-use-preview",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "daybreak-blue-latest": {
       "cache_creation_input_token_cost": 0.00000625,
@@ -1199,7 +1488,16 @@
       "supports_vision": true,
       "supports_web_search": true,
       "source": "https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest",
-      "supports_parallel_function_calling": true
+      "supports_parallel_function_calling": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "output_cost_per_token_above_272k_tokens": 0.000045
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "daybreak-red-latest": {
       "cache_creation_input_token_cost": 0.000015625,
@@ -1238,7 +1536,16 @@
       "supports_web_search": true,
       "source": "https://developers.openai.com/api/docs/models/gpt-daybreak-red-latest",
       "supports_computer_use": true,
-      "supports_parallel_function_calling": true
+      "supports_parallel_function_calling": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00003125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.0000025,
+        "input_cost_per_token_above_272k_tokens": 0.000025,
+        "output_cost_per_token_above_272k_tokens": 0.0001125
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-3.5-turbo": {
       "deprecation_date": "2026-10-23",
@@ -1255,7 +1562,10 @@
       "output_cost_per_token_batches": 0.000003,
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-3.5-turbo-0125": {
       "deprecation_date": "2026-10-23",
@@ -1269,7 +1579,10 @@
       "output_cost_per_token": 0.000006,
       "fedramp_uplift_multiplier": 1.1,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-3.5-turbo-0613": {
       "deprecation_date": "2026-10-23",
@@ -1283,7 +1596,10 @@
       "output_cost_per_token": 0.000006,
       "fedramp_uplift_multiplier": 1.1,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-3.5-turbo-1106": {
       "deprecation_date": "2026-09-28",
@@ -1297,7 +1613,10 @@
       "output_cost_per_token": 0.000006,
       "fedramp_uplift_multiplier": 1.1,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4-0613": {
       "deprecation_date": "2026-10-23",
@@ -1313,7 +1632,10 @@
       "source": "OpenAI needs to add pricing for this ft model, will be updated when added by OpenAI. Defaulting to base model pricing",
       "supports_function_calling": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4.1-2025-04-14": {
       "cache_read_input_token_cost": 7.5e-7,
@@ -1336,7 +1658,10 @@
       "supports_prompt_caching": true,
       "supports_response_schema": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4.1-mini-2025-04-14": {
       "cache_read_input_token_cost": 2e-7,
@@ -1359,7 +1684,10 @@
       "supports_prompt_caching": true,
       "supports_response_schema": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4.1-nano-2025-04-14": {
       "cache_read_input_token_cost": 5e-8,
@@ -1382,7 +1710,10 @@
       "supports_prompt_caching": true,
       "supports_response_schema": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4o-2024-08-06": {
       "cache_read_input_token_cost": 0.000001875,
@@ -1407,7 +1738,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4o-2024-11-20": {
       "cache_creation_input_token_cost": 0.000001875,
@@ -1427,7 +1761,10 @@
       "supports_prompt_caching": true,
       "supports_response_schema": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:gpt-4o-mini-2024-07-18": {
       "cache_read_input_token_cost": 1.5e-7,
@@ -1451,7 +1788,10 @@
       "supports_prompt_caching": true,
       "supports_response_schema": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "ft:o4-mini-2025-04-16": {
       "cache_read_input_token_cost": 0.000001,
@@ -1474,7 +1814,10 @@
       "supports_prompt_caching": true,
       "supports_reasoning": true,
       "supports_response_schema": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-3.5-turbo": {
       "deprecation_date": "2026-10-23",
@@ -1491,7 +1834,10 @@
       "supports_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-3.5-turbo-0125": {
       "deprecation_date": "2026-10-23",
@@ -1511,7 +1857,10 @@
       "supports_parallel_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-3.5-turbo-1106": {
       "deprecation_date": "2026-09-28",
@@ -1531,7 +1880,10 @@
       "supports_parallel_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-3.5-turbo-16k": {
       "successor_model": "gpt-5.6-terra",
@@ -1547,7 +1899,10 @@
       "source": "https://developers.openai.com/api/docs/deprecations",
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4": {
       "deprecation_date": "2026-10-23",
@@ -1563,7 +1918,10 @@
       "supports_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4-0613": {
       "deprecation_date": "2026-10-23",
@@ -1582,7 +1940,10 @@
       "supports_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4-1106-preview": {
       "deprecation_date": "2026-10-23",
@@ -1599,7 +1960,10 @@
       "supports_parallel_function_calling": true,
       "supports_prompt_caching": true,
       "supports_system_messages": true,
-      "supports_tool_choice": true
+      "supports_tool_choice": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4-turbo": {
       "deprecation_date": "2026-10-23",
@@ -1618,7 +1982,10 @@
       "supports_prompt_caching": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4-turbo-2024-04-09": {
       "deprecation_date": "2026-10-23",
@@ -1640,7 +2007,10 @@
       "supports_prompt_caching": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1": {
       "cache_read_input_token_cost": 5e-7,
@@ -1686,7 +2056,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1-2025-04-14": {
       "cache_read_input_token_cost": 5e-7,
@@ -1732,7 +2105,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1-mini": {
       "cache_read_input_token_cost": 1e-7,
@@ -1778,7 +2154,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1-mini-2025-04-14": {
       "cache_read_input_token_cost": 1e-7,
@@ -1824,7 +2203,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1-nano": {
       "cache_read_input_token_cost": 2.5e-8,
@@ -1864,7 +2246,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4.1-nano-2025-04-14": {
       "cache_read_input_token_cost": 2.5e-8,
@@ -1904,7 +2289,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o": {
       "cache_read_input_token_cost": 0.00000125,
@@ -1931,7 +2319,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-2024-05-13": {
       "deprecation_date": "2026-10-23",
@@ -1955,7 +2346,10 @@
       "supports_prompt_caching": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-2024-08-06": {
       "cache_read_input_token_cost": 0.00000125,
@@ -1982,7 +2376,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-2024-11-20": {
       "cache_read_input_token_cost": 0.00000125,
@@ -2009,7 +2406,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-audio-preview-2024-12-17": {
       "deprecation_date": "2027-01-20",
@@ -2079,7 +2479,10 @@
         "search_context_size_low": 0.025,
         "search_context_size_medium": 0.025
       },
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-mini-2024-07-18": {
       "cache_read_input_token_cost": 7.5e-8,
@@ -2111,7 +2514,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-mini-audio-preview-2024-12-17": {
       "deprecation_date": "2027-01-20",
@@ -2180,7 +2586,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-mini-search-preview-2025-03-11": {
       "deprecation_date": "2026-07-23",
@@ -2210,7 +2619,10 @@
       "supports_tool_choice": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini-search-preview"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini-search-preview",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-mini-transcribe": {
       "input_cost_per_audio_token": 0.000003,
@@ -2356,7 +2768,10 @@
       "supports_system_messages": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-search-preview-2025-03-11": {
       "deprecation_date": "2026-07-23",
@@ -2386,7 +2801,10 @@
       "supports_tool_choice": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o-search-preview"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-search-preview",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-4o-transcribe": {
       "input_cost_per_audio_token": 0.000006,
@@ -2481,7 +2899,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-2025-08-07": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -2542,7 +2972,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-chat": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -2581,7 +3023,10 @@
       "supports_vision": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-chat-latest": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -2615,7 +3060,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-codex": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -2649,7 +3097,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-mini": {
       "cache_read_input_token_cost": 2.5e-8,
@@ -2710,7 +3161,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-mini-2025-08-07": {
       "cache_read_input_token_cost": 2.5e-8,
@@ -2771,7 +3234,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-nano": {
       "cache_read_input_token_cost": 5e-9,
@@ -2829,7 +3304,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-nano-2025-08-07": {
       "cache_read_input_token_cost": 5e-9,
@@ -2887,7 +3374,19 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-pro": {
       "deprecation_date": "2026-12-11",
@@ -2943,7 +3442,19 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
       "supports_low_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-pro-2025-10-06": {
       "deprecation_date": "2026-12-11",
@@ -2999,7 +3510,19 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
       "supports_low_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-search-api": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3027,7 +3550,10 @@
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": true
+      "supports_minimal_reasoning_effort": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5-search-api-2025-10-14": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3054,7 +3580,10 @@
       "supports_vision": true,
       "supports_web_search": true,
       "supports_none_reasoning_effort": false,
-      "supports_xhigh_reasoning_effort": false
+      "supports_xhigh_reasoning_effort": false,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3116,7 +3645,19 @@
       "supports_minimal_reasoning_effort": false,
       "deprecation_date": "2027-04-01",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-6.2-sol"
+      "successor_model": "gpt-6.2-sol",
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1-2025-11-13": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3178,7 +3719,19 @@
       "output_cost_per_token_flex": 0.000005,
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1-chat-latest": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3212,7 +3765,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1-codex": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3246,7 +3802,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1-codex-max": {
       "cache_read_input_token_cost": 1.25e-7,
@@ -3280,7 +3839,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.1-codex-mini": {
       "cache_read_input_token_cost": 2.5e-8,
@@ -3313,7 +3875,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3374,7 +3939,19 @@
       "output_cost_per_token_flex": 0.000007,
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": true,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2-2025-12-11": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3435,7 +4012,19 @@
       "output_cost_per_token_flex": 0.000007,
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": true,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2-chat-latest": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3469,7 +4058,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2-codex": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3503,7 +4095,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2-pro": {
       "input_cost_per_token": 0.000021,
@@ -3553,7 +4148,19 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": true,
       "supports_low_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.2-pro-2025-12-11": {
       "input_cost_per_token": 0.000021,
@@ -3603,7 +4210,19 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": true,
       "supports_low_reasoning_effort": false,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.3-chat-latest": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3637,7 +4256,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.3-codex": {
       "cache_read_input_token_cost": 1.75e-7,
@@ -3691,7 +4313,19 @@
       "supports_minimal_reasoning_effort": false,
       "deprecation_date": "2027-04-01",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-6.2-sol"
+      "successor_model": "gpt-6.2-sol",
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.4": {
       "cache_read_input_token_cost": 2.5e-7,
@@ -3757,7 +4391,28 @@
       "input_cost_per_token_above_272k_tokens_flex": 0.0000025,
       "output_cost_per_token_above_272k_tokens_flex": 0.00001125,
       "cache_read_input_token_cost_above_272k_tokens_flex": 2.5e-7,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 5e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 2.5e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000005,
+        "input_cost_per_token_above_272k_tokens_flex": 0.0000025,
+        "output_cost_per_token_above_272k_tokens": 0.0000225,
+        "output_cost_per_token_above_272k_tokens_flex": 0.00001125,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-2026-03-05": {
       "cache_read_input_token_cost": 2.5e-7,
@@ -3823,7 +4478,28 @@
       "input_cost_per_token_above_272k_tokens_flex": 0.0000025,
       "output_cost_per_token_above_272k_tokens_flex": 0.00001125,
       "cache_read_input_token_cost_above_272k_tokens_flex": 2.5e-7,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 5e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 2.5e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000005,
+        "input_cost_per_token_above_272k_tokens_flex": 0.0000025,
+        "output_cost_per_token_above_272k_tokens": 0.0000225,
+        "output_cost_per_token_above_272k_tokens_flex": 0.00001125,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-mini": {
       "cache_read_input_token_cost": 7.5e-8,
@@ -3886,7 +4562,22 @@
       "default_reasoning_effort": "none",
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": true,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-mini-2026-03-17": {
       "cache_read_input_token_cost": 7.5e-8,
@@ -3949,7 +4640,22 @@
       "default_reasoning_effort": "none",
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": true,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-nano": {
       "cache_read_input_token_cost": 2e-8,
@@ -4011,7 +4717,22 @@
       "supports_minimal_reasoning_effort": false,
       "deprecation_date": "2027-04-01",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-6-luna"
+      "successor_model": "gpt-6-luna",
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-nano-2026-03-17": {
       "cache_read_input_token_cost": 2e-8,
@@ -4073,7 +4794,22 @@
       "default_reasoning_effort": "none",
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_xhigh_reasoning_effort": true,
-      "supports_minimal_reasoning_effort": false
+      "supports_minimal_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-pro": {
       "input_cost_per_token": 0.00003,
@@ -4135,7 +4871,26 @@
       "supports_minimal_reasoning_effort": false,
       "input_cost_per_token_above_272k_tokens_flex": 0.00003,
       "output_cost_per_token_above_272k_tokens_flex": 0.000135,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "input_cost_per_token_above_272k_tokens": 0.00006,
+        "input_cost_per_token_above_272k_tokens_flex": 0.00003,
+        "output_cost_per_token_above_272k_tokens": 0.00027,
+        "output_cost_per_token_above_272k_tokens_flex": 0.000135,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.4-pro-2026-03-05": {
       "input_cost_per_token": 0.00003,
@@ -4197,7 +4952,26 @@
       "supports_minimal_reasoning_effort": false,
       "input_cost_per_token_above_272k_tokens_flex": 0.00003,
       "output_cost_per_token_above_272k_tokens_flex": 0.000135,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "input_cost_per_token_above_272k_tokens": 0.00006,
+        "input_cost_per_token_above_272k_tokens_flex": 0.00003,
+        "output_cost_per_token_above_272k_tokens": 0.00027,
+        "output_cost_per_token_above_272k_tokens_flex": 0.000135,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.5": {
       "cache_read_input_token_cost": 5e-7,
@@ -4268,7 +5042,28 @@
       "input_cost_per_token_above_272k_tokens_flex": 0.000005,
       "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
       "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000005,
+        "output_cost_per_token_above_272k_tokens": 0.000045,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.5-2026-04-23": {
       "cache_read_input_token_cost": 5e-7,
@@ -4339,7 +5134,28 @@
       "input_cost_per_token_above_272k_tokens_flex": 0.000005,
       "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
       "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
-      "source": "https://developers.openai.com/api/docs/pricing"
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000005,
+        "output_cost_per_token_above_272k_tokens": 0.000045,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.5-cyber": {
       "cache_read_input_token_cost": 0.00000125,
@@ -4349,7 +5165,10 @@
       "output_cost_per_token": 0.000075,
       "fedramp_uplift_multiplier": 1.1,
       "source": "https://developers.openai.com/api/docs/pricing",
-      "supports_reasoning": true
+      "supports_reasoning": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.5-cyber-preview": {
       "cache_read_input_token_cost": 0.00000125,
@@ -4362,7 +5181,10 @@
       "output_cost_per_token": 0.000075,
       "fedramp_uplift_multiplier": 1.1,
       "source": "https://developers.openai.com/api/docs/pricing",
-      "supports_reasoning": true
+      "supports_reasoning": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.5-pro": {
       "input_cost_per_token": 0.00003,
@@ -4420,7 +5242,24 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": true,
       "supports_minimal_reasoning_effort": false,
-      "supports_low_reasoning_effort": false
+      "supports_low_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "input_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens": 0.00027,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.5-pro-2026-04-23": {
       "input_cost_per_token": 0.00003,
@@ -4480,7 +5319,24 @@
       "supports_none_reasoning_effort": false,
       "supports_xhigh_reasoning_effort": true,
       "supports_minimal_reasoning_effort": false,
-      "supports_low_reasoning_effort": false
+      "supports_low_reasoning_effort": false,
+      "openai_chat_model_config": {
+        "input_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens": 0.00027,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.6": {
       "cache_creation_input_token_cost": 0.00000625,
@@ -4571,7 +5427,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00005,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.00000625,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.00000625,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.000025,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000125,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.00000625,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.000025,
+        "cache_creation_input_token_cost_flex": 0.000003125,
+        "cache_creation_input_token_cost_priority": 0.0000125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.000002,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000005,
+        "input_cost_per_token_above_272k_tokens_priority": 0.00002,
+        "output_cost_per_token_above_272k_tokens": 0.000045,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00009,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00000625,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.6-cyber": {
       "cache_creation_input_token_cost": 0.000015625,
@@ -4611,7 +5506,17 @@
       "supports_web_search": true,
       "source": "https://developers.openai.com/api/docs/pricing",
       "supports_computer_use": true,
-      "supports_parallel_function_calling": true
+      "supports_parallel_function_calling": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00003125,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00003125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.0000025,
+        "input_cost_per_token_above_272k_tokens": 0.000025,
+        "output_cost_per_token_above_272k_tokens": 0.0001125
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-5.6-luna": {
       "cache_creation_input_token_cost": 2.5e-7,
@@ -4703,7 +5608,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.000002,
+        "cache_creation_input_token_cost_above_12hr_batches": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_flex": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.000001,
+        "cache_creation_input_token_cost_above_272k_tokens": 5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 2.5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.000001,
+        "cache_creation_input_token_cost_flex": 1.25e-7,
+        "cache_creation_input_token_cost_priority": 5e-7,
+        "cache_read_input_token_cost_above_272k_tokens": 4e-8,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 2e-8,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 8e-8,
+        "input_cost_per_token_above_272k_tokens": 4e-7,
+        "input_cost_per_token_above_272k_tokens_flex": 2e-7,
+        "input_cost_per_token_above_272k_tokens_priority": 8e-7,
+        "output_cost_per_token_above_272k_tokens": 0.0000018,
+        "output_cost_per_token_above_272k_tokens_flex": 9e-7,
+        "output_cost_per_token_above_272k_tokens_priority": 0.0000036,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-7,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.6-sol": {
       "cache_creation_input_token_cost": 0.00000625,
@@ -4796,7 +5740,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00005,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.00000625,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.00000625,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.000025,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000125,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.00000625,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.000025,
+        "cache_creation_input_token_cost_flex": 0.000003125,
+        "cache_creation_input_token_cost_priority": 0.0000125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 5e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.000002,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000005,
+        "input_cost_per_token_above_272k_tokens_priority": 0.00002,
+        "output_cost_per_token_above_272k_tokens": 0.000045,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000225,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00009,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00000625,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-5.6-terra": {
       "cache_creation_input_token_cost": 0.0000025,
@@ -4888,7 +5871,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00001,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_flex": 0.00000125,
+        "cache_creation_input_token_cost_priority": 0.000005,
+        "cache_read_input_token_cost_above_272k_tokens": 4e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 8e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000002,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000018,
+        "output_cost_per_token_above_272k_tokens_flex": 0.000009,
+        "output_cost_per_token_above_272k_tokens_priority": 0.000036,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000025,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6-astra": {
       "cache_creation_input_token_cost": 0.0000125,
@@ -4992,7 +6014,48 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.0001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.0003,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.0000125,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00005,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00015,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000025,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.0000125,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00005,
+        "cache_creation_input_token_cost_flex": 0.00000625,
+        "cache_creation_input_token_cost_priority": 0.000025,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000002,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 0.000001,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.000004,
+        "input_cost_per_token_above_272k_tokens": 0.00002,
+        "input_cost_per_token_above_272k_tokens_flex": 0.00001,
+        "input_cost_per_token_above_272k_tokens_priority": 0.00004,
+        "output_cost_per_token_above_272k_tokens": 0.000075,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000375,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000125,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6-astra-healthcare": {
       "cache_read_input_token_cost": 0.000001,
@@ -5008,6 +6071,28 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 0.000002,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.000004,
+        "input_cost_per_token_above_272k_tokens": 0.00002,
+        "input_cost_per_token_above_272k_tokens_priority": 0.00004,
+        "output_cost_per_token_above_272k_tokens": 0.000075,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00005,
       "output_cost_per_token_above_272k_tokens": 0.000075,
       "output_cost_per_token_above_272k_tokens_priority": 0.00015,
@@ -5116,7 +6201,26 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 0.000002,
+        "input_cost_per_token_above_272k_tokens": 0.00002,
+        "output_cost_per_token_above_272k_tokens": 0.000075,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6-cyber": {
       "cache_creation_input_token_cost": 0.000025,
@@ -5131,6 +6235,14 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.0001,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00005,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens": 0.00004,
+        "output_cost_per_token_above_272k_tokens": 0.00015
+      },
       "output_cost_per_token": 0.0001,
       "output_cost_per_token_above_272k_tokens": 0.00015,
       "source": "https://developers.openai.com/api/docs/pricing",
@@ -5257,7 +6369,54 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.000001,
+        "cache_creation_input_token_cost_above_12hr_batches": 1.25e-7,
+        "cache_creation_input_token_cost_above_12hr_flex": 1.25e-7,
+        "cache_creation_input_token_cost_above_12hr_priority": 5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens": 2.5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 1.25e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 5e-7,
+        "cache_creation_input_token_cost_flex": 6.25e-8,
+        "cache_creation_input_token_cost_priority": 2.5e-7,
+        "cache_read_input_token_cost_above_272k_tokens": 2e-8,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 1e-8,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-8,
+        "input_cost_per_token_above_272k_tokens": 2e-7,
+        "input_cost_per_token_above_272k_tokens_flex": 1e-7,
+        "input_cost_per_token_above_272k_tokens_priority": 4e-7,
+        "output_cost_per_token_above_272k_tokens": 7.5e-7,
+        "output_cost_per_token_above_272k_tokens_flex": 3.75e-7,
+        "output_cost_per_token_above_272k_tokens_priority": 0.0000015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 1.25e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_decisions": 2.5e-7,
+        "cache_creation_input_token_cost_decisions": 1.25e-7,
+        "cache_read_input_token_cost_above_272k_tokens_decisions": 2e-8,
+        "cache_read_input_token_cost_decisions": 1e-8,
+        "fedramp_uplift_multiplier": 1.1,
+        "input_cost_per_token_above_272k_tokens_decisions": 2e-7,
+        "input_cost_per_token_decisions": 1e-7,
+        "output_cost_per_token_above_272k_tokens_decisions": 0,
+        "output_cost_per_token_decisions": 0,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6-luna-healthcare": {
       "cache_creation_input_token_cost": 1.25e-7,
@@ -5281,6 +6440,35 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 2.5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-7,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.000001,
+        "cache_creation_input_token_cost_above_12hr_priority": 5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens": 2.5e-7,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 5e-7,
+        "cache_creation_input_token_cost_priority": 2.5e-7,
+        "cache_read_input_token_cost_above_272k_tokens": 2e-8,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-8,
+        "input_cost_per_token_above_272k_tokens": 2e-7,
+        "input_cost_per_token_above_272k_tokens_priority": 4e-7,
+        "output_cost_per_token_above_272k_tokens": 7.5e-7,
+        "output_cost_per_token_above_272k_tokens_priority": 0.0000015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 5e-7,
       "output_cost_per_token_above_272k_tokens": 7.5e-7,
       "output_cost_per_token_above_272k_tokens_priority": 0.0000015,
@@ -5345,6 +6533,18 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00005,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000025,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000002,
+        "input_cost_per_token_above_272k_tokens": 0.00002,
+        "output_cost_per_token_above_272k_tokens": 0.000075
+      },
+      "openai_provider_config": {
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00005,
       "output_cost_per_token_above_272k_tokens": 0.000075,
       "regional_processing_uplift_multiplier_eu": 1.1,
@@ -5461,7 +6661,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00001,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_flex": 0.00000125,
+        "cache_creation_input_token_cost_priority": 0.000005,
+        "cache_read_input_token_cost_above_272k_tokens": 4e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 8e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000002,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000015,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000075,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00003,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000025,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6.1-sol": {
       "cache_creation_input_token_cost": 0.0000025,
@@ -5565,7 +6804,48 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00006,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00003,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_flex": 0.00000125,
+        "cache_creation_input_token_cost_priority": 0.000005,
+        "cache_read_input_token_cost_above_272k_tokens": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 1e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000002,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000015,
+        "output_cost_per_token_above_272k_tokens_flex": 0.0000075,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00003,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000025,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6.1-sol-healthcare": {
       "cache_read_input_token_cost": 1e-7,
@@ -5581,6 +6861,28 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_read_input_token_cost_above_272k_tokens": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000015,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00003,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00001,
       "output_cost_per_token_above_272k_tokens": 0.000015,
       "output_cost_per_token_above_272k_tokens_priority": 0.00003,
@@ -5723,7 +7025,46 @@
       "supports_tool_search": true,
       "supports_vision": true,
       "supports_web_search": true,
-      "supports_xhigh_reasoning_effort": true
+      "supports_xhigh_reasoning_effort": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.00000125,
+        "cache_creation_input_token_cost_above_12hr_flex": 0.00000125,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000025,
+        "cache_creation_input_token_cost_above_272k_tokens_flex": 0.00000125,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.000005,
+        "cache_creation_input_token_cost_flex": 6.25e-7,
+        "cache_creation_input_token_cost_priority": 0.0000025,
+        "cache_read_input_token_cost_above_272k_tokens": 1e-7,
+        "cache_read_input_token_cost_above_272k_tokens_flex": 5e-8,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 2e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000002,
+        "input_cost_per_token_above_272k_tokens_flex": 0.000001,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000004,
+        "output_cost_per_token_above_272k_tokens": 0.0000075,
+        "output_cost_per_token_above_272k_tokens_flex": 0.00000375,
+        "output_cost_per_token_above_272k_tokens_priority": 0.000015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00000125,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      }
     },
     "gpt-6.1-terra-healthcare": {
       "cache_creation_input_token_cost": 0.00000125,
@@ -5747,6 +7088,35 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000025,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.000005,
+        "cache_creation_input_token_cost_priority": 0.0000025,
+        "cache_read_input_token_cost_above_272k_tokens": 1e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 2e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000002,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000004,
+        "output_cost_per_token_above_272k_tokens": 0.0000075,
+        "output_cost_per_token_above_272k_tokens_priority": 0.000015,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.000005,
       "output_cost_per_token_above_272k_tokens": 0.0000075,
       "output_cost_per_token_above_272k_tokens_priority": 0.000015,
@@ -5835,6 +7205,40 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00004,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00008,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00012,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00004,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00006,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00002,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00004,
+        "cache_creation_input_token_cost_priority": 0.00002,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.0000016,
+        "input_cost_per_token_above_272k_tokens": 0.000016,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000032,
+        "output_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00001,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00004,
       "output_cost_per_token_above_272k_tokens": 0.00006,
       "output_cost_per_token_above_272k_tokens_batches": 0.00003,
@@ -5925,6 +7329,31 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00004,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00002,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.0000016,
+        "input_cost_per_token_above_272k_tokens": 0.000016,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000032,
+        "output_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00004,
       "output_cost_per_token_above_272k_tokens": 0.00006,
       "output_cost_per_token_above_272k_tokens_priority": 0.00012,
@@ -5989,6 +7418,28 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00004,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00002,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000016,
+        "output_cost_per_token_above_272k_tokens": 0.00006,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00004,
       "output_cost_per_token_above_272k_tokens": 0.00006,
       "reasoning_contexts": [
@@ -6077,6 +7528,40 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00003,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.0000025,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 0.000015,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000005,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00001,
+        "cache_creation_input_token_cost_priority": 0.000005,
+        "cache_read_input_token_cost_above_272k_tokens": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000015,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00003,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000025,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00001,
       "output_cost_per_token_above_272k_tokens": 0.000015,
       "output_cost_per_token_above_272k_tokens_batches": 0.0000075,
@@ -6168,6 +7653,31 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.000005,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00001,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.000005,
+        "cache_read_input_token_cost_above_272k_tokens": 2e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 4e-7,
+        "input_cost_per_token_above_272k_tokens": 0.000004,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000008,
+        "output_cost_per_token_above_272k_tokens": 0.000015,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00003,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard",
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00001,
       "output_cost_per_token_above_272k_tokens": 0.000015,
       "output_cost_per_token_above_272k_tokens_priority": 0.00003,
@@ -6248,6 +7758,37 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "chat",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00004,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.00008,
+        "cache_creation_input_token_cost_above_12hr_batches": 0.00001,
+        "cache_creation_input_token_cost_above_12hr_priority": 0.00004,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00002,
+        "cache_creation_input_token_cost_above_272k_tokens_priority": 0.00004,
+        "cache_creation_input_token_cost_priority": 0.00002,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.0000016,
+        "input_cost_per_token_above_272k_tokens": 0.000016,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000032,
+        "output_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00001,
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00004,
       "output_cost_per_token_above_272k_tokens": 0.00006,
       "output_cost_per_token_above_272k_tokens_batches": 0.00003,
@@ -6323,6 +7864,30 @@
       "max_input_tokens": 922000,
       "max_output_tokens": 128000,
       "mode": "responses",
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_12hr": 0.00002,
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 0.00004,
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00002,
+        "cache_read_input_token_cost_above_272k_tokens": 8e-7,
+        "cache_read_input_token_cost_above_272k_tokens_priority": 0.0000016,
+        "input_cost_per_token_above_272k_tokens": 0.000016,
+        "input_cost_per_token_above_272k_tokens_priority": 0.000032,
+        "output_cost_per_token_above_272k_tokens": 0.00006,
+        "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+        "reasoning_contexts": [
+          "auto",
+          "current_turn",
+          "all_turns"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1,
+        "regional_processing_uplift_multiplier_eu": 1.1,
+        "regional_processing_uplift_multiplier_us": 1.1
+      },
       "output_cost_per_token": 0.00004,
       "output_cost_per_token_above_272k_tokens": 0.00006,
       "output_cost_per_token_above_272k_tokens_priority": 0.00012,
@@ -6638,7 +8203,16 @@
       "supports_vision": true,
       "supports_web_search": true,
       "source": "https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest",
-      "supports_parallel_function_calling": true
+      "supports_parallel_function_calling": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_272k_tokens": 0.0000125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.000001,
+        "input_cost_per_token_above_272k_tokens": 0.00001,
+        "output_cost_per_token_above_272k_tokens": 0.000045
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-daybreak-red-latest": {
       "cache_creation_input_token_cost": 0.000015625,
@@ -6676,7 +8250,16 @@
       "supports_web_search": true,
       "source": "https://developers.openai.com/api/docs/models/gpt-daybreak-red-latest",
       "supports_computer_use": true,
-      "supports_parallel_function_calling": true
+      "supports_parallel_function_calling": true,
+      "openai_chat_model_config": {
+        "cache_creation_input_token_cost_above_272k_tokens": 0.00003125,
+        "cache_read_input_token_cost_above_272k_tokens": 0.0000025,
+        "input_cost_per_token_above_272k_tokens": 0.000025,
+        "output_cost_per_token_above_272k_tokens": 0.0001125
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "gpt-image-1.5": {
       "cache_read_input_image_token_cost": 0.000002,
@@ -7066,7 +8649,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o1-2024-12-17": {
       "cache_read_input_token_cost": 0.0000075,
@@ -7091,7 +8677,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o1-pro": {
       "deprecation_date": "2026-10-23",
@@ -7127,7 +8716,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o1-pro-2025-03-19": {
       "deprecation_date": "2026-10-23",
@@ -7163,7 +8755,10 @@
       "supports_response_schema": true,
       "supports_system_messages": true,
       "supports_tool_choice": true,
-      "supports_vision": true
+      "supports_vision": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3": {
       "cache_read_input_token_cost": 5e-7,
@@ -7221,7 +8816,19 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-2025-04-16": {
       "cache_read_input_token_cost": 5e-7,
@@ -7279,7 +8886,19 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "standard"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-deep-research": {
       "cache_read_input_token_cost": 0.0000025,
@@ -7313,7 +8932,10 @@
       "supports_pdf_input": true,
       "deprecation_date": "2026-07-23",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-5.6-sol"
+      "successor_model": "gpt-5.6-sol",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-deep-research-2025-06-26": {
       "deprecation_date": "2026-07-23",
@@ -7347,7 +8969,10 @@
       "supports_response_schema": false,
       "supports_tool_choice": false,
       "supports_vision": true,
-      "supports_pdf_input": true
+      "supports_pdf_input": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-mini": {
       "cache_read_input_token_cost": 5.5e-7,
@@ -7370,7 +8995,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": false
+      "supports_vision": false,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-mini-2025-01-31": {
       "cache_read_input_token_cost": 5.5e-7,
@@ -7393,7 +9021,10 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_tool_choice": true,
-      "supports_vision": false
+      "supports_vision": false,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-pro": {
       "deprecation_date": "2026-12-11",
@@ -7440,7 +9071,19 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o3-pro-2025-06-10": {
       "deprecation_date": "2026-12-11",
@@ -7487,7 +9130,19 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_chat_model_config": {
+        "reasoning_contexts": [
+          "auto",
+          "current_turn"
+        ],
+        "reasoning_modes": [
+          "pro"
+        ]
+      },
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o4-mini": {
       "cache_read_input_token_cost": 2.75e-7,
@@ -7523,7 +9178,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o4-mini-2025-04-16": {
       "cache_read_input_token_cost": 2.75e-7,
@@ -7559,7 +9217,10 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
-      "supports_web_search": true
+      "supports_web_search": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o4-mini-deep-research": {
       "cache_read_input_token_cost": 5e-7,
@@ -7593,7 +9254,10 @@
       "supports_pdf_input": true,
       "deprecation_date": "2026-07-23",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-5.6-sol"
+      "successor_model": "gpt-5.6-sol",
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "o4-mini-deep-research-2025-06-26": {
       "deprecation_date": "2026-07-23",
@@ -7627,7 +9291,10 @@
       "supports_response_schema": false,
       "supports_tool_choice": false,
       "supports_vision": true,
-      "supports_pdf_input": true
+      "supports_pdf_input": true,
+      "openai_provider_config": {
+        "fedramp_uplift_multiplier": 1.1
+      }
     },
     "omni-moderation-2024-09-26": {
       "input_cost_per_token": 0,
