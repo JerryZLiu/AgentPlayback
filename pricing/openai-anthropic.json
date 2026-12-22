@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:05:12.428Z",
+  "generated_at": "2026-12-22T22:07:01.847Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "cdef8cd498a78311988588b5d636e5431563e755219345b79377ba21d4f83a32"
+    "sha256": "411a9072d36c8416a9cb9da1464f1aaaaac7946558b1311f00ad6f7a08186d1e"
   },
   "prices": {
     "chat-latest": {
@@ -6586,6 +6586,8 @@
       ],
       "regional_processing_uplift_multiplier_eu": 1.1,
       "regional_processing_uplift_multiplier_us": 1.1,
+      "background_completion_window_discount_multiplier_2h": 0.7,
+      "background_completion_window_discount_multiplier_8h": 0.6,
       "fedramp_uplift_multiplier": 1.1,
       "search_context_cost_per_query": {
         "search_context_size_high": 0.01,
@@ -6658,6 +6660,8 @@
         ]
       },
       "openai_provider_config": {
+        "background_completion_window_discount_multiplier_2h": 0.7,
+        "background_completion_window_discount_multiplier_8h": 0.6,
         "cache_creation_input_token_cost_above_272k_tokens_batches": 1.25e-7,
         "cache_creation_input_token_cost_above_272k_tokens_decisions": 2.5e-7,
         "cache_creation_input_token_cost_decisions": 1.25e-7,
@@ -7243,6 +7247,8 @@
       ],
       "regional_processing_uplift_multiplier_eu": 1.1,
       "regional_processing_uplift_multiplier_us": 1.1,
+      "background_completion_window_discount_multiplier_2h": 0.7,
+      "background_completion_window_discount_multiplier_8h": 0.6,
       "fedramp_uplift_multiplier": 1.1,
       "search_context_cost_per_query": {
         "search_context_size_high": 0.01,
@@ -7314,6 +7320,8 @@
         ]
       },
       "openai_provider_config": {
+        "background_completion_window_discount_multiplier_2h": 0.7,
+        "background_completion_window_discount_multiplier_8h": 0.6,
         "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00000125,
         "fedramp_uplift_multiplier": 1.1,
         "regional_processing_uplift_multiplier_eu": 1.1,
@@ -7446,6 +7454,8 @@
       "cache_read_input_token_cost_batches": 2e-7,
       "cache_read_input_token_cost_priority": 8e-7,
       "cache_read_input_token_cost_ultrafast": 0.0000012,
+      "background_completion_window_discount_multiplier_2h": 0.7,
+      "background_completion_window_discount_multiplier_8h": 0.6,
       "fedramp_uplift_multiplier": 1.1,
       "input_cost_per_token": 0.000008,
       "input_cost_per_token_above_272k_tokens": 0.000016,
@@ -7488,6 +7498,8 @@
         ]
       },
       "openai_provider_config": {
+        "background_completion_window_discount_multiplier_2h": 0.7,
+        "background_completion_window_discount_multiplier_8h": 0.6,
         "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00001,
         "fedramp_uplift_multiplier": 1.1,
         "regional_processing_uplift_multiplier_eu": 1.1,
@@ -7813,6 +7825,8 @@
       "cache_read_input_token_cost_batches": 5e-8,
       "cache_read_input_token_cost_priority": 2e-7,
       "cache_read_input_token_cost_ultrafast": 3e-7,
+      "background_completion_window_discount_multiplier_2h": 0.7,
+      "background_completion_window_discount_multiplier_8h": 0.6,
       "fedramp_uplift_multiplier": 1.1,
       "input_cost_per_token": 0.000002,
       "input_cost_per_token_above_272k_tokens": 0.000004,
@@ -7855,6 +7869,8 @@
         ]
       },
       "openai_provider_config": {
+        "background_completion_window_discount_multiplier_2h": 0.7,
+        "background_completion_window_discount_multiplier_8h": 0.6,
         "cache_creation_input_token_cost_above_272k_tokens_batches": 0.0000025,
         "fedramp_uplift_multiplier": 1.1,
         "regional_processing_uplift_multiplier_eu": 1.1,
@@ -8045,6 +8061,8 @@
       "cache_read_input_token_cost_above_272k_tokens_priority": 0.0000016,
       "cache_read_input_token_cost_batches": 2e-7,
       "cache_read_input_token_cost_priority": 8e-7,
+      "background_completion_window_discount_multiplier_2h": 0.7,
+      "background_completion_window_discount_multiplier_8h": 0.6,
       "fedramp_uplift_multiplier": 1.1,
       "input_cost_per_token": 0.000008,
       "input_cost_per_token_above_272k_tokens": 0.000016,
@@ -8082,6 +8100,8 @@
         ]
       },
       "openai_provider_config": {
+        "background_completion_window_discount_multiplier_2h": 0.7,
+        "background_completion_window_discount_multiplier_8h": 0.6,
         "cache_creation_input_token_cost_above_272k_tokens_batches": 0.00001,
         "fedramp_uplift_multiplier": 1.1,
         "regional_processing_uplift_multiplier_eu": 1.1,
