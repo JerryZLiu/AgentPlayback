@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T01:33:58.958Z",
+  "generated_at": "2026-12-22T09:05:12.428Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "517524ab7baeffe25912fd868033a21feb19ee395fa64f8ff4ff5bf35caad52a"
+    "sha256": "cdef8cd498a78311988588b5d636e5431563e755219345b79377ba21d4f83a32"
   },
   "prices": {
     "chat-latest": {
@@ -8131,6 +8131,7 @@
       "supports_native_streaming": true,
       "supports_none_reasoning_effort": false,
       "supports_parallel_function_calling": true,
+      "supports_persistent_reasoning": true,
       "supports_pdf_input": true,
       "supports_prompt_cache_breakpoint": true,
       "supports_prompt_caching": true,
