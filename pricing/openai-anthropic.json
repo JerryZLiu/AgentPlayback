@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T22:07:01.847Z",
+  "generated_at": "2026-12-23T17:56:13.530Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "411a9072d36c8416a9cb9da1464f1aaaaac7946558b1311f00ad6f7a08186d1e"
+    "sha256": "1c9071fe61c10344ce90349daa52d9da1c96deb077ca2a4385768ab9046f0d22"
   },
   "prices": {
     "chat-latest": {
@@ -281,6 +281,11 @@
       "mode": "chat",
       "output_cost_per_token": 0.000005,
       "output_cost_per_token_batches": 0.0000025,
+      "search_context_cost_per_query": {
+        "search_context_size_high": 0.01,
+        "search_context_size_low": 0.01,
+        "search_context_size_medium": 0.01
+      },
       "supports_assistant_prefill": true,
       "supports_function_calling": true,
       "supports_native_structured_output": true,
@@ -291,6 +296,7 @@
       "supports_response_schema": true,
       "supports_tool_choice": true,
       "supports_vision": true,
+      "supports_web_search": true,
       "prompt_cache_min_tokens": 4096,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
       "anthropic_chat_model_config": {
@@ -315,6 +321,11 @@
       "mode": "chat",
       "output_cost_per_token": 0.000005,
       "output_cost_per_token_batches": 0.0000025,
+      "search_context_cost_per_query": {
+        "search_context_size_high": 0.01,
+        "search_context_size_low": 0.01,
+        "search_context_size_medium": 0.01
+      },
       "supports_assistant_prefill": true,
       "supports_function_calling": true,
       "supports_native_structured_output": true,
