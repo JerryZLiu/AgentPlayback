@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T17:56:13.530Z",
+  "generated_at": "2026-12-24T03:24:51.951Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "1c9071fe61c10344ce90349daa52d9da1c96deb077ca2a4385768ab9046f0d22"
+    "sha256": "268b491e971cdb3e9763c7057304a446b155f56fd928e0045e3026959999357c"
   },
   "prices": {
     "chat-latest": {
@@ -247,6 +247,7 @@
       "supports_response_schema": true,
       "supports_sampling_params": false,
       "supports_speed": true,
+      "supports_thinking_block_binding": true,
       "supports_tool_choice": true,
       "supports_vision": true,
       "supports_web_search": true,
@@ -549,6 +550,7 @@
         "search_context_size_medium": 0.01
       },
       "supports_adaptive_thinking": true,
+      "supports_thinking_block_binding": true,
       "thinking_always_on": true,
       "supports_mid_conversation_system": true,
       "supports_assistant_prefill": false,
@@ -1197,6 +1199,7 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_sampling_params": false,
+      "supports_thinking_block_binding": true,
       "supports_tool_choice": true,
       "supports_vision": true,
       "supports_web_search": true,
@@ -1513,6 +1516,7 @@
       "supports_reasoning": true,
       "supports_response_schema": true,
       "supports_sampling_params": false,
+      "supports_thinking_block_binding": true,
       "supports_tool_choice": true,
       "supports_vision": true,
       "supports_web_search": true,
