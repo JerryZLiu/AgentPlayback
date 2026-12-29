@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T22:37:48.248Z",
+  "generated_at": "2026-12-29T04:41:08.893Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "025df82e24ae865b940f0d3fe1e47233b70ad2f41cbf6caaed2bc3a2f2b48ee3"
+    "sha256": "ffa0748c15a92e9a41cc2ec91f439c98a6169dadbd82a6c5c7f05f3bb9e22b35"
   },
   "prices": {
     "chat-latest": {
@@ -5671,7 +5671,6 @@
       },
       "supported_endpoints": [
         "/v1/chat/completions",
-        "/v1/batch",
         "/v1/responses"
       ],
       "supported_modalities": [
@@ -8381,8 +8380,7 @@
       "supported_endpoints": [
         "/v1/chat/completions",
         "/v1/responses",
-        "/v1/realtime",
-        "/v1/batch"
+        "/v1/realtime"
       ],
       "supported_modalities": [
         "text",
@@ -8461,8 +8459,7 @@
       "supported_endpoints": [
         "/v1/chat/completions",
         "/v1/responses",
-        "/v1/realtime",
-        "/v1/batch"
+        "/v1/realtime"
       ],
       "supported_modalities": [
         "text",
@@ -8504,8 +8501,7 @@
       "supported_endpoints": [
         "/v1/chat/completions",
         "/v1/responses",
-        "/v1/realtime",
-        "/v1/batch"
+        "/v1/realtime"
       ],
       "supported_modalities": [
         "text",
@@ -8586,8 +8582,7 @@
       "supported_endpoints": [
         "/v1/chat/completions",
         "/v1/responses",
-        "/v1/realtime",
-        "/v1/batch"
+        "/v1/realtime"
       ],
       "supported_modalities": [
         "text",
