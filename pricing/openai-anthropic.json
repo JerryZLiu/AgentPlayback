@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T04:41:08.893Z",
+  "generated_at": "2026-12-31T06:41:36.684Z",
   "upstream": {
     "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sha256": "ffa0748c15a92e9a41cc2ec91f439c98a6169dadbd82a6c5c7f05f3bb9e22b35"
+    "sha256": "c7a3c577ed6081b9b1ecee47cb68a531aae1561fcdcefe0a0c1a73053296d196"
   },
   "prices": {
     "chat-latest": {
@@ -2836,7 +2836,7 @@
       ],
       "deprecation_date": "2027-02-26",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-live-transcribe",
+      "successor_model": "gpt-transcribe",
       "input_cost_per_second": 0.00005,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
@@ -2864,7 +2864,7 @@
     "gpt-4o-mini-transcribe-2025-12-15": {
       "deprecation_date": "2027-02-26",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-live-transcribe",
+      "successor_model": "gpt-transcribe",
       "input_cost_per_audio_token": 0.000003,
       "input_cost_per_second": 0.00005,
       "input_cost_per_token": 0.00000125,
@@ -3039,7 +3039,7 @@
       ],
       "deprecation_date": "2027-02-26",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-live-transcribe",
+      "successor_model": "gpt-transcribe",
       "input_cost_per_second": 0.0001,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
@@ -3060,7 +3060,7 @@
       ],
       "deprecation_date": "2027-02-26",
       "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-      "successor_model": "gpt-live-transcribe",
+      "successor_model": "gpt-transcribe",
       "input_cost_per_second": 0.0001,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
